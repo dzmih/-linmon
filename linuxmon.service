@@ -1,0 +1,31 @@
+[Unit]
+Description=Linux System Monitoring Daemon
+Documentation=https://github.com/yourusername/linuxmon
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=linuxmon
+Group=linuxmon
+
+ExecStart=/usr/local/bin/linuxmon --config /etc/linuxmon/config.yaml start
+ExecStop=/usr/local/bin/linuxmon --config /etc/linuxmon/config.yaml stop
+
+Restart=on-failure
+RestartSec=10s
+TimeoutStartSec=30s
+TimeoutStopSec=30s
+
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/linuxmon /var/lib/linuxmon /run/linuxmon
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=linuxmon
+
+[Install]
+WantedBy=multi-user.target

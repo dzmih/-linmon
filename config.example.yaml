@@ -1,0 +1,26 @@
+poll_interval: 30
+alert_cooldown: 300
+retention_days: 7
+log_file: /var/log/linuxmon/linuxmon.log
+pid_file: /run/linuxmon/linuxmon.pid
+db_file: /var/lib/linuxmon/linuxmon.db
+top_processes: 10
+
+thresholds:
+  cpu_percent: 85.0
+  memory_percent: 90.0
+  disk_percent: 90.0
+  load_average_1m: 4.0
+
+telegram:
+  token: "7123456789:AABBccDDeeFFggHHiiJJkkLLmmNNooP"
+  chat_id: "-1001234567890"
+
+email:
+  smtp_host: smtp.gmail.com
+  smtp_port: 465
+  username: you@gmail.com
+  password: "your-app-password"
+  from_addr: you@gmail.com
+  to_addr: alerts@yourdomain.com
+  use_tls: true

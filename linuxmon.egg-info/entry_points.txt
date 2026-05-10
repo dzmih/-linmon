@@ -1,0 +1,2 @@
+[console_scripts]
+linuxmon = linuxmon.daemon:main
